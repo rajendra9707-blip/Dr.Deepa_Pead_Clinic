@@ -5,6 +5,7 @@
 *.db-journal
 *.partial
 Backups/
+data/
 
 # Python environment and caches
 .venv/

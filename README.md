@@ -32,7 +32,10 @@ python -m pip install pyinstaller
 pyinstaller --noconfirm clinic.spec
 ```
 
-The first run creates `clinic.db` and demo records in the application folder. Login with:
+The first run creates an empty `clinic.db` next to the exe: no patients, bills or
+medicines, with the vaccination schedule and clinic contact details preloaded.
+Running from source with `run_app.bat` uses `D:\DeepaClinic` when it exists,
+otherwise a `data` folder next to the script. Login with:
 
 - Admin: `admin` / `admin123`
 - Reception: `reception` / `reception123`

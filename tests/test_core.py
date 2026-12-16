@@ -673,7 +673,7 @@ def test_database_initializes_and_authenticates(tmp_path):
     db = tmp_path / "test.db"
     con = init_db(db)
     assert con.execute("SELECT COUNT(*) FROM users").fetchone()[0] >= 2
-    assert con.execute("SELECT COUNT(*) FROM medicines").fetchone()[0] == 4
+    assert con.execute("SELECT COUNT(*) FROM medicines").fetchone()[0] == 0
     assert con.execute(
         "SELECT value FROM settings WHERE key='followup_window_days'"
     ).fetchone()[0] == "5"
@@ -1009,6 +1009,10 @@ def test_pharmacy_stock_is_deducted_on_finalize_not_on_print(tmp_path, monkeypat
     con.execute(
         "INSERT INTO visits(visit_id,patient_id,visit_date,visit_type) "
         "VALUES('VIS-000001','PED-000001','2026-11-25T10:00:00','New Consultation')"
+    )
+    con.execute(
+        "INSERT INTO medicines(medicine_name,selling_price_cents,available_quantity,active_status,created_at,updated_at) "
+        "VALUES('Calpol 250 Syrup 60 mL',9500,20,1,'2026-11-25','2026-11-25')"
     )
     con.commit()
     con.close()

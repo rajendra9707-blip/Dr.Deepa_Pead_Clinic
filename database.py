@@ -333,7 +333,7 @@ def init_db(db_path: str | Path = DB_PATH) -> sqlite3.Connection:
              f"Source: user-provided IAP 2020-21 image; {added} entries added; existing matching entries not overwritten.", now),
         )
 
-    # Demo-only records: clearly seed only on empty database.
+    # Starter logins, created only on an empty database.
     if con.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
         import hashlib
         def ph(password: str) -> str:
@@ -343,18 +343,7 @@ def init_db(db_path: str | Path = DB_PATH) -> sqlite3.Connection:
         con.execute("INSERT INTO users(username,password_hash,role,active,created_at) VALUES(?,?,?,?,?)",
                     ("reception", ph("reception123"), "reception", 1, now))
 
-    if con.execute("SELECT COUNT(*) FROM medicines").fetchone()[0] == 0:
-        demo = [
-            ("Calpol 250 Syrup 60 mL", 9500, 20),
-            ("Cetirizine Syrup 60 mL", 7200, 15),
-            ("Saline Nasal Drops 10 mL", 4800, 25),
-            ("Vitamin D Drops", 12000, 10),
-        ]
-        con.executemany(
-            "INSERT INTO medicines(medicine_name,selling_price_cents,available_quantity,active_status,created_at,updated_at) "
-            "VALUES(?,?,?,?,?,?)",
-            [(name, price, qty, 1, now, now) for name, price, qty in demo],
-        )
+    # No sample medicines: a new clinic starts with an empty inventory.
 
     con.execute("INSERT OR IGNORE INTO migrations(version,applied_at) VALUES(1,?)", (now,))
     con.execute("INSERT OR IGNORE INTO migrations(version,applied_at) VALUES(2,?)", (now,))

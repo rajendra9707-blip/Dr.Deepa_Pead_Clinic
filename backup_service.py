@@ -53,12 +53,22 @@ def _set_setting(con: sqlite3.Connection, key: str, value: str) -> None:
     )
 
 
-def configured_backup_dir(db_path: str | Path = DB_PATH) -> Path:
-    con = connect(db_path)
+def _read_settings(db_path: str | Path, *keys: str) -> list[str]:
+    """Read settings without ever creating a database file; blanks if unavailable."""
     try:
-        folder = _setting(con, "backup_folder")
+        con = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=rw", uri=True)
+    except sqlite3.Error:
+        return ["" for _ in keys]
+    try:
+        return [_setting(con, key) for key in keys]
+    except sqlite3.Error:
+        return ["" for _ in keys]
     finally:
         con.close()
+
+
+def configured_backup_dir(db_path: str | Path = DB_PATH) -> Path:
+    folder, = _read_settings(db_path, "backup_folder")
     return Path(folder) if folder else default_backup_dir()
 
 
@@ -73,11 +83,8 @@ def set_backup_dir(folder: str | Path, db_path: str | Path = DB_PATH) -> None:
 
 def last_backup(db_path: str | Path = DB_PATH) -> tuple[str, str]:
     """(ISO time, path) of the last successful backup, or empty strings."""
-    con = connect(db_path)
-    try:
-        return _setting(con, "last_backup_at"), _setting(con, "last_backup_path")
-    finally:
-        con.close()
+    last_at, last_path = _read_settings(db_path, "last_backup_at", "last_backup_path")
+    return last_at, last_path
 
 
 def _check_database(path: Path) -> None:
