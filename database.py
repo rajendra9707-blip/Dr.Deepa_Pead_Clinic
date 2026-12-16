@@ -9,7 +9,10 @@ from pathlib import Path
 
 
 APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
-DB_PATH = APP_DIR / "clinic.db"
+# The exe keeps its data next to itself. Running from source can point at the
+# clinic's data folder with CLINIC_DATA_DIR (run_app.bat does this).
+DATA_DIR = Path(os.environ["CLINIC_DATA_DIR"]) if os.environ.get("CLINIC_DATA_DIR") else APP_DIR
+DB_PATH = DATA_DIR / "clinic.db"
 
 
 def connect(db_path: str | Path = DB_PATH) -> sqlite3.Connection:

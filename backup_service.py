@@ -12,12 +12,12 @@ import sqlite3
 from datetime import date, datetime
 from pathlib import Path
 
-from database import APP_DIR, DB_PATH, connect
+from database import DATA_DIR, DB_PATH, connect
 
 BACKUP_KEEP = 30
 BACKUP_PREFIX = "ClinicBackup_"
 BACKUP_FOLDER_NAME = "DeepaClinic Backups"
-LOCAL_BACKUP_DIR = APP_DIR / "Backups"
+LOCAL_BACKUP_DIR = DATA_DIR / "Backups"
 
 
 def google_drive_roots() -> list[Path]:

@@ -2,6 +2,16 @@
 
 Offline-first pediatric clinic desktop application built with Python, PySide6 and SQLite.
 
+## Clinic installation
+
+The clinic runs `D:\DeepaClinic\DeepaClinic.exe` (Desktop shortcut **Dr Deepa
+Clinic**). That folder holds only the app, its data (`clinic.db`) and the local
+`Backups` folder. To update the app, close it and replace `DeepaClinic.exe` with
+the new build from `dist\`; never replace `clinic.db`.
+
+`run_app.bat` runs the source code against the same data by setting
+`CLINIC_DATA_DIR=D:\DeepaClinic`. Use only one of the two at a time.
+
 ## Run
 
 For Windows, double-click `run_app.bat`. It creates a project-local Python

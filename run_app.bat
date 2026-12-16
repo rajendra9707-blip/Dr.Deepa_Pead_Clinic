@@ -2,6 +2,15 @@
 setlocal
 cd /d "%~dp0"
 
+rem Use the same patient data as DeepaClinic.exe.
+if not defined CLINIC_DATA_DIR set "CLINIC_DATA_DIR=D:\DeepaClinic"
+if not exist "%CLINIC_DATA_DIR%\clinic.db" (
+    echo Clinic data not found in %CLINIC_DATA_DIR%.
+    echo Copy clinic.db there or set CLINIC_DATA_DIR to the clinic data folder.
+    pause
+    exit /b 1
+)
+
 if not exist ".venv\Scripts\python.exe" (
     where python >nul 2>nul
     if errorlevel 1 (
